@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="image.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <meta name="theme-color" content="#050810">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>StudyQuest AI — Level Up Your Learning</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ========== PARTICLE BACKGROUND ========== -->
+<div id="particles"></div>
+<div class="grid-overlay"></div>
+
+<!-- ========== LANDING PAGE ========== -->
+<section id="landing" class="page active">
+  <nav class="nav-bar">
+    <div class="logo"><span class="logo-sq">SQ</span> StudyQuest<span class="logo-ai">AI</span></div>
+    <div class="nav-links">
+      <span class="nav-tag">v2.4.1</span>
+      <span class="status-dot"></span>
+      <span class="status-text">AI Online</span>
+    </div>
+  </nav>
+
+  <div class="landing-content">
+    <div class="badge-pill">🎮 Gamified Learning Platform</div>
+    <h1 class="hero-title">
+      Study Smarter.<br/>
+      <span class="gradient-text">Level Up Faster.</span>
+    </h1>
+    <p class="hero-sub">AI-powered study missions, XP rewards, and adaptive challenges — built for university students who don't want to fail.</p>
+
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">12,847</span><span class="stat-label">Students</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num">94%</span><span class="stat-label">Pass Rate</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num">2.1M</span><span class="stat-label">XP Earned</span></div>
+    </div>
+
+    <div class="input-wrapper">
+      <input type="text" id="username-input" class="hero-input" placeholder="Enter your name, Scholar..." maxlength="20"/>
+      <button class="cta-btn" onclick="startJourney()">
+        <span>Begin Quest</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <p class="hero-note">No signup required. Your progress is saved locally.</p>
+  </div>
+
+  <div class="landing-visual">
+    <div class="orbit-ring ring1"></div>
+    <div class="orbit-ring ring2"></div>
+    <div class="orbit-ring ring3"></div>
+    <div class="center-orb">
+      <span class="orb-icon">⚡</span>
+    </div>
+    <div class="orbit-item oi1">📚</div>
+    <div class="orbit-item oi2">🧠</div>
+    <div class="orbit-item oi3">🏆</div>
+    <div class="orbit-item oi4">🎯</div>
+  </div>
+</section>
+
+<!-- ========== DASHBOARD ========== -->
+<section id="dashboard" class="page">
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+
+  <!-- MOBILE MENU TOGGLE -->
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle" onclick="toggleMobileMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-sq">SQ</span></div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="dash-home" onclick="switchTab(this,'dash-home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-section="dash-missions" onclick="switchTab(this,'dash-missions')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span>Missions</span>
+      </button>
+      <button class="nav-item" data-section="dash-achievements" onclick="switchTab(this,'dash-achievements')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        <span>Achievements</span>
+      </button>
+      <button class="nav-item" data-section="dash-ai" onclick="switchTab(this,'dash-ai')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>AI Tutor</span>
+      </button>
+      <button class="nav-item" data-section="dash-stats" onclick="switchTab(this,'dash-stats')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Stats</span>
+      </button>
+      <button class="nav-item" data-section="dash-friends" onclick="switchTab(this,'dash-friends')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Friends</span>
+      </button>
+      <button class="nav-item" data-section="dash-emojis" onclick="switchTab(this,'dash-emojis')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        <span>Collection</span>
+      </button>
+      <button class="nav-item" data-section="dash-schedule" onclick="switchTab(this,'dash-schedule')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Schedule</span>
+      </button>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar-ring">
+        <div class="avatar" id="sidebar-avatar">A</div>
+      </div>
+      <div class="user-mini">
+        <div class="user-mini-name" id="sidebar-name">Scholar</div>
+        <div class="user-mini-level" id="sidebar-level">LVL 1</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="goBack()">← Exit</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ── HOME TAB ── -->
+    <div id="dash-home" class="tab-content active">
+      <div class="content-header">
+        <div>
+          <h2 class="content-title">Welcome back, <span id="greet-name">Scholar</span> 👋</h2>
+          <p class="content-sub">Your AI tutor is ready. Let's crush today's goals.</p>
+        </div>
+        <div class="streak-badge">
+          🔥 <span id="streak-count">0</span> Day Streak
+        </div>
+      </div>
+
+      <!-- LEVEL CARD -->
+      <div class="level-card">
+        <div class="level-card-left">
+          <div class="level-orb" id="level-orb">1</div>
+          <div>
+            <div class="level-title" id="level-title">Novice Scholar</div>
+            <div class="level-sub" id="level-sub-text">Keep going to unlock the next rank!</div>
+          </div>
+        </div>
+        <div class="level-card-right">
+          <div class="xp-label"><span id="current-xp">0</span> / <span id="next-xp">200</span> XP</div>
+          <div class="xp-bar-container">
+            <div class="xp-bar-fill" id="xp-bar"></div>
+            <div class="xp-bar-glow"></div>
+          </div>
+          <div class="xp-pct" id="xp-pct">0%</div>
+        </div>
+      </div>
+
+      <!-- GENERATE TASK -->
+      <div class="section-block">
+        <h3 class="section-title">⚡ Generate AI Mission</h3>
+        <div class="task-gen-form">
+          <input type="text" id="topic-input" class="task-input" placeholder="e.g. Calculus integration, Organic chemistry, Data structures..."/>
+          <select id="difficulty-select" class="difficulty-select">
+            <option value="easy">🟢 Easy</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="hard">🔴 Hard</option>
+          </select>
+          <button class="gen-btn" onclick="generateTask()">
+            <span id="gen-btn-text">Generate Mission</span>
+          </button>
+        </div>
+
+        <div id="task-card" class="task-card hidden">
+          <div class="task-card-header">
+            <div class="task-type-badge" id="task-type-badge">📝 SHORT ANSWER</div>
+            <div class="task-xp-badge" id="task-xp-badge">+50 XP</div>
+          </div>
+          <p class="task-question" id="task-question">Loading...</p>
+          <div id="task-deadline-display" class="task-deadline" style="display:none;font-size:0.85rem;color:var(--orange);margin-bottom:1rem">
+            ⏰ Deadline: <span id="task-deadline-text"></span>
+          </div>
+          <div class="task-hint" id="task-hint-box">
+            <span class="hint-label">💡 Hint:</span>
+            <span id="task-hint-text">Think step by step.</span>
+          </div>
+          <div class="task-actions">
+            <button class="complete-btn" onclick="completeTask()">✅ Mark Complete</button>
+            <button class="skip-btn" onclick="skipTask()">⏭ Skip</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE MISSIONS PREVIEW -->
+      <div class="section-block">
+        <h3 class="section-title">🎯 Active Missions</h3>
+        <div class="missions-preview" id="missions-preview"></div>
+      </div>
+    </div>
+
+    <!-- ── MISSIONS TAB ── -->
+    <div id="dash-missions" class="tab-content">
+      <div class="content-header">
+        <div>
+          <h2 class="content-title">Mission Board</h2>
+          <p class="content-sub">Complete missions to earn XP and unlock achievements.</p>
+        </div>
+        <div class="missions-filter">
+          <button class="filter-btn active" onclick="filterMissions('all',this)">All</button>
+          <button class="filter-btn" onclick="filterMissions('active',this)">Active</button>
+          <button class="filter-btn" onclick="filterMissions('complete',this)">Done</button>
+        </div>
+      </div>
+      <div class="missions-grid" id="missions-grid"></div>
+    </div>
+
+    <!-- ── ACHIEVEMENTS TAB ── -->
+    <div id="dash-achievements" class="tab-content">
+      <div class="content-header">
+        <div>
+          <h2 class="content-title">Achievement Vault</h2>
+          <p class="content-sub">Unlock badges by completing challenges and milestones.</p>
+        </div>
+        <div class="achievements-count">
+          <span id="ach-unlocked">0</span>/<span id="ach-total">0</span> Unlocked
+        </div>
+      </div>
+      <div class="achievements-grid" id="achievements-grid"></div>
+    </div>
+
+    <!-- ── AI TUTOR TAB ── -->
+    <div id="dash-ai" class="tab-content">
+      <div class="content-header">
+        <div>
+          <h2 class="content-title">AI Study Tutor</h2>
+          <p class="content-sub">Powered by prompt-engineered intelligence. Ask anything.</p>
+        </div>
+        <div class="ai-status-badge">🟢 GPT-4 Simulated</div>
+      </div>
+
+      <div class="ai-chat-wrapper">
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-msg assistant">
+            <div class="ai-avatar-msg">🤖</div>
+            <div class="msg-bubble">Hey Scholar! I'm your AI tutor. Tell me what subject you're studying and I'll generate personalized tasks, explain concepts, and give feedback on your answers. What are we tackling today?</div>
+          </div>
+        </div>
+        <div class="ai-input-area">
+          <input type="text" id="ai-chat-input" class="ai-chat-input" placeholder="Ask about any topic, request a task, or get feedback..." onkeypress="if(event.key==='Enter')sendAIMessage()"/>
+          <button class="ai-send-btn" onclick="sendAIMessage()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <div class="prompt-chips">
+          <span class="chip" onclick="quickPrompt('Explain integration by parts')">Explain integration by parts</span>
+          <span class="chip" onclick="quickPrompt('Give me a hard task on organic chemistry')">Hard organic chemistry task</span>
+          <span class="chip" onclick="quickPrompt('Quiz me on data structures')">Quiz me on data structures</span>
+          <span class="chip" onclick="quickPrompt('How can I improve my study habits?')">Study tips</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STATS TAB ── -->
+    <div id="dash-stats" class="tab-content">
+      <div class="content-header">
+        <div>
+          <h2 class="content-title">Your Stats</h2>
+          <p class="content-sub">Track your learning journey and performance metrics.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-icon">⚡</div>
+          <div class="stat-card-val" id="stat-xp">0</div>
+          <div class="stat-card-label">Total XP Earned</div>
+          <div class="stat-card-bar"><div class="stat-bar-fill cyan" id="stat-xp-bar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">✅</div>
+          <div class="stat-card-val" id="stat-tasks">0</div>
+          <div class="stat-card-label">Tasks Completed</div>
+          <div class="stat-card-bar"><div class="stat-bar-fill green" id="stat-tasks-bar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🔥</div>
+          <div class="stat-card-val" id="stat-streak">0</div>
+          <div class="stat-card-label">Day Streak</div>
+          <div class="stat-card-bar"><div class="stat-bar-fill orange" id="stat-streak-bar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🏆</div>
+          <div class="stat-card-val" id="stat-badges">0</div>
+          <div class="stat-card-label">Badges Earned</div>
+          <div class="stat-card-bar"><div class="stat-bar-fill purple" id="stat-badges-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="section-block" style="margin-top:2rem">
+        <h3 class="section-title">📊 Weekly Activity</h3>
+        <div class="activity-chart" id="activity-chart"></div>
+      </div>
+
+      <div class="section-block" style="margin-top:2rem">
+        <h3 class="section-title">🧬 AI Prompt Architecture</h3>
+        <div class="prompt-arch-cards">
+          <div class="prompt-arch-card">
+            <div class="arch-title">Task Generation Prompt</div>
+            <pre class="arch-code">System: You are an adaptive academic tutor.
+User: Topic={topic}, Difficulty={level},
+      Student Level={xp_level}, Completed={count}
+
+Generate a study task with:
+- Clear question
+- Learning objective  
+- Time estimate
+- Hint (not answer)
+- XP value: easy=50, med=100, hard=200</pre>
+          </div>
+          <div class="prompt-arch-card">
+            <div class="arch-title">Feedback Generation Prompt</div>
+            <pre class="arch-code">System: You are an encouraging academic coach.
+Context: Task={task}, Answer={user_answer},
+         Correctness={score%}
+
+Generate feedback that:
+- Acknowledges effort
+- Corrects misconceptions
+- Provides deeper insight
+- Suggests next steps
+- Awards XP bonus if excellent</pre>
+          </div>
+          <div class="prompt-arch-card">
+            <div class="arch-title">Difficulty Adaptation Logic</div>
+            <pre class="arch-code">IF completion_rate > 80%:
+  → Increase difficulty
+  → Add time pressure
+  → Unlock advanced topics
+
+IF completion_rate < 40%:
+  → Reduce difficulty
+  → Add scaffolding hints
+  → Break into sub-tasks
+
+IF streak >= 7:
+  → Unlock "Expert Mode"
+  → Double XP weekend</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FRIENDS LEADERBOARD TAB ── -->
+    <div id="dash-friends" class="tab-content">
+      <div class="content-header">
+        <div>
+          <h2 class="content-title">Friends Leaderboard</h2>
+          <p class="content-sub">Compete with friends. XP is real bragging rights.</p>
+        </div>
+        <button class="cta-btn" style="padding:0.5rem 1rem;font-size:0.75rem" onclick="openAddFriend()">+ Add Friend</button>
+      </div>
+
+      <!-- ADD FRIEND PANEL -->
+      <div id="add-friend-panel" class="section-block hidden" style="margin-bottom:1.5rem">
+        <h3 class="section-title">➕ Add a Friend</h3>
+        <p style="color:var(--text-dim);font-size:0.9rem;margin-bottom:1rem">Enter your friend's name and set their stats to add them to your board.</p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <input id="friend-name-input" class="task-input" placeholder="Friend's name..." style="flex:1;min-width:150px"/>
+          <input id="friend-xp-input" class="task-input" type="number" placeholder="Their XP..." style="width:120px" min="0"/>
+          <button class="gen-btn" onclick="addFriend()">Add to Board</button>
+          <button class="skip-btn" onclick="closeAddFriend()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD TABLE -->
+      <div class="section-block">
+        <div class="leaderboard-list" id="leaderboard-list"></div>
+      </div>
+
+      <!-- SHARE CODE SECTION -->
+      <div class="section-block" style="margin-top:1rem">
+        <h3 class="section-title">🔗 Your Invite Code</h3>
+        <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1rem">Share this code with friends so they can add you to their leaderboard.</p>
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+          <div class="invite-code-box" id="invite-code-box">SQ-000000</div>
+          <button class="skip-btn" onclick="copyInviteCode()">📋 Copy Code</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCHEDULE TAB ── -->
+    <div id="dash-schedule" class="tab-content">
+      <div class="content-header">
+        <div>
+          <h2 class="content-title">Class Schedule</h2>
+          <p class="content-sub">Manage your weekly class timetable and never miss a lecture.</p>
+        </div>
+        <button class="cta-btn" style="padding:0.5rem 1rem;font-size:0.75rem" onclick="openAddClass()">+ Add Class</button>
+      </div>
+
+      <!-- ADD CLASS PANEL -->
+      <div id="add-class-panel" class="section-block hidden" style="margin-bottom:1.5rem">
+        <h3 class="section-title">➕ Add New Class</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;margin-bottom:1rem">
+          <input id="class-name-input" class="task-input" placeholder="Class name..."/>
+          <select id="class-day-select" class="difficulty-select">
+            <option value="0">Monday</option>
+            <option value="1">Tuesday</option>
+            <option value="2">Wednesday</option>
+            <option value="3">Thursday</option>
+            <option value="4">Friday</option>
+            <option value="5">Saturday</option>
+            <option value="6">Sunday</option>
+          </select>
+          <input id="class-time-input" class="task-input" type="time" placeholder="Time..."/>
+          <input id="class-room-input" class="task-input" placeholder="Room (optional)..."/>
+        </div>
+        <div style="display:flex;gap:0.75rem">
+          <button class="gen-btn" onclick="addClass()">Add to Schedule</button>
+          <button class="skip-btn" onclick="closeAddClass()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- SCHEDULE GRID -->
+      <div class="section-block">
+        <div class="schedule-grid" id="schedule-grid"></div>
+      </div>
+    </div>
+
+    <!-- ── EMOJI COLLECTION TAB ── -->
+    <div id="dash-emojis" class="tab-content">
+      <div class="content-header">
+        <div>
+          <h2 class="content-title">Emoji Collection</h2>
+          <p class="content-sub">Complete tasks to earn random emoji drops. Trade them for real rewards!</p>
+        </div>
+        <div class="emoji-total-badge">
+          Total drops: <span id="emoji-total-count">0</span>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="section-block">
+        <h3 class="section-title">🎒 Your Inventory</h3>
+        <div class="emoji-inventory" id="emoji-inventory"></div>
+      </div>
+
+      <!-- REDEEM SHOP -->
+      <div class="section-block" style="margin-top:1rem">
+        <h3 class="section-title">🛒 Redeem Shop</h3>
+        <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1.2rem">Spend your collected emojis on real perks. Tell your professor or study group!</p>
+        <div class="redeem-grid" id="redeem-grid"></div>
+      </div>
+
+      <!-- DROP RATES INFO -->
+      <div class="section-block" style="margin-top:1rem">
+        <h3 class="section-title">📊 Drop Rates</h3>
+        <div class="drop-rates-list" id="drop-rates-list"></div>
+      </div>
+    </div>
+
+  </main>
+</section>
+
+<!-- ========== EMOJI DROP ANIMATION ========== -->
+<div id="emoji-drop-overlay" class="emoji-drop-overlay hidden">
+  <div class="emoji-drop-card" id="emoji-drop-card">
+    <div class="drop-glow"></div>
+    <div class="drop-rarity-label" id="drop-rarity-label">RARE DROP!</div>
+    <div class="drop-emoji-big" id="drop-emoji-big">💎</div>
+    <div class="drop-emoji-name" id="drop-emoji-name">Diamond</div>
+    <div class="drop-emoji-count" id="drop-emoji-count">You now have: 1</div>
+    <button class="complete-btn" style="margin-top:1.2rem" onclick="closeDrop()">Collect! ✨</button>
+  </div>
+</div>
+
+<!-- ========== XP POPUP ========== -->
+<div id="xp-popup" class="xp-popup hidden">
+  <div class="xp-popup-inner">
+    <div class="xp-popup-icon">⚡</div>
+    <div class="xp-popup-val" id="xp-popup-val">+100 XP</div>
+    <div class="xp-popup-msg" id="xp-popup-msg">Mission Complete!</div>
+  </div>
+</div>
+
+<!-- ========== REST TIMER MODAL ========== -->
+<div id="rest-modal" class="modal-overlay hidden">
+  <div class="modal-card rest-card">
+    <div class="rest-icon">☕</div>
+    <div class="rest-title">Time for rest</div>
+    <div class="rest-timer" id="rest-timer">5:00</div>
+    <p class="rest-msg">Take a break! You've earned it. Relax and recharge.</p>
+    <button class="skip-btn" style="margin-top:1rem" onclick="skipRest()">Skip Break</button>
+  </div>
+</div>
+
+<!-- ========== LEVEL UP MODAL ========== -->
+<div id="levelup-modal" class="modal-overlay hidden">
+  <div class="modal-card levelup-card">
+    <div class="levelup-particles" id="levelup-particles"></div>
+    <div class="levelup-icon">🚀</div>
+    <div class="levelup-label">LEVEL UP!</div>
+    <div class="levelup-num" id="levelup-num">Level 2</div>
+    <div class="levelup-title" id="levelup-rank">Apprentice Scholar</div>
+    <p class="levelup-msg">You're unstoppable. Keep the momentum going!</p>
+    <button class="cta-btn" style="margin-top:1.5rem" onclick="closeLevelUp()">Continue Quest →</button>
+  </div>
+</div>
+
+<!-- ========== ACHIEVEMENT TOAST ========== -->
+<div id="ach-toast" class="ach-toast hidden">
+  <div class="ach-toast-icon" id="ach-toast-icon">🏆</div>
+  <div class="ach-toast-content">
+    <div class="ach-toast-label">Achievement Unlocked!</div>
+    <div class="ach-toast-name" id="ach-toast-name">First Blood</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
